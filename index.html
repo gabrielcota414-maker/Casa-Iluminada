@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+	<!--cabeçalho-->
+ 	<header class="header">
+ 		<h1>Casa Iluminada</h1>
+ 		<nav>
+ 			<ul class="menu">
+ 				<li><a href="#">Inicio</a></li>
+ 				<li><a href="#Produtos">Produtos</a></li>
+ 				<li><a href="#Carrinho">Carrinho</a></li>
+ 				<li><a href="#rodape-contato">Contato</a></li>
+ 			</ul>
+ 		</nav>
+ 	</header>
+
+     <!--conteudo pricipal da pagina-->
+     <main class="container">
+          <div class="anuncio">
+               Nossa loja é especializada em lâmpadas LED RGB, trazendo tecnologia, economia e estilo para transformar qualquer ambiente. Com uma grande variedade de cores e efeitos, nossas lâmpadas permitem criar climas únicos, seja para relaxar, trabalhar ou curtir momentos especiais. Tudo isso com alta durabilidade, baixo consumo de energia e qualidade garantida.
+
+Aqui você encontra soluções inteligentes para deixar sua casa, escritório ou comércio muito mais moderno e personalizado. Nossas lâmpadas LED RGB são fáceis de instalar, práticas de usar e perfeitas para quem quer unir design, inovação e sustentabilidade em um só produto. Ilumine seus espaços do seu jeito e dê mais vida a cada detalhe.
+          </div>
+     	<section class="products">
+     		<article class="products-card" id="Produtos">
+     			<h2>Lampada LED inteligente</h2>
+     			<p>uma lampada que pode mudar de cor.</p>
+     			<samp class="price">R$34,90</samp>
+                    <img src="lampada.AVIF" height="250">
+                    <button onclick="addToCart('Lampada LED inteligente', 39,90)">Comprar</button>
+     		</article>
+
+     		<article class="products-card">
+     			<h2>Led Inteligente Wifi Rgb</h2>
+     			<p>led inteligente que muda de cor a segundo.</p>
+     			<span class="price">R$119,90</span>
+                    <img src="mega.webp" height="200">
+                    <button onclick="addToCart('Led Inteligente Wifi Rgb', 119,90)">Comprar</button>
+     		</article>
+
+     		<article class="products-card">
+     			<h2>Bastão Luz Led Rgb</h2>
+     			<p>um bastão de luz Rgb para decoração.</p>
+     			<span class="price">R$72,00</span>
+                    <img src="fox.webp" height="250">
+                    <button onclick="addToCart('Bastão Luz Led Rgb', 72,00)">Comprar</button>
+                    
+     	</section>
+
+          <section id="Carrinho" class="cart">
+          <h2>Carrinho de compras</h2> 
+          <ul id="cart-items"></ul>
+          <p><strong>total: R$ <span id="total">0</span></strong></p> 
+          <button onclick="clerCart()">Limpar Carrinho </button>   
+               
+          </section>
+     </main>
+
+     <!--Rodape do site-->
+     <footer class="rodape">
+          <h2 id="rodape-contato">contatos</h2>
+          <ul class="rty">
+               <li> <a href="https://web.facebook.com/?_rdc=1&_rdr#" target="_blank"> <img src="facebook.png" width="35px"> </a> </li>
+                <li> <a href="https://www.instagram.com/accounts/emailsignup/?hl=pt-br)" target="_blank"> <img src="social.png" width="35px"> </a> </li>
+                 <li> <a href="https://www.youtube.com/" target="_blank"> <img src="youtube.png" width="35px"> </a> </li>
+          </ul>
+     	<p>&copy; 2026 - Casa Iluminada | Todos os direitos reservado.</p>
+          <h5>Criado por Gabriel</h5>
+     </footer>
+
+     <script>
+          let cart = [];
+          let total = 0;
+
+          function addToCart(product, price) {
+               cart.push({ product, price });
+               total += price;
+
+               updateCart();
+          }
+
+          function updateCart() {
+               const cartList = document.getElementById("cart-items");
+               cartList.innerHTML = "";
+
+               cart.forEach(item => {
+                    const li = document.createElement("li");
+                    li.textContent = `${item.product} - R$ ${item.price}`;
+                    cartList.appendChild(li);
+               });
+
+               document.getElementById("total").textContent = total;
+          }
+
+          function clearCart() {
+               cart = [];
+               total = 0;
+               updateCart();
+          }
+     </script>
+</body>
+</html>

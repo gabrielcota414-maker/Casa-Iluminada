@@ -1,0 +1,148 @@
+/*reset basico*/
+*{
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body{
+	font-family: Arial;
+	background-color: #add8e6;
+}
+.header {
+	background-color: #000080;
+	color: #fff;
+	padding: 20px;
+	text-align: center;
+}
+.menu {
+	list-style: none;
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	margin-top: 18px;
+}
+	.menu a{
+		color: white;
+		text-decoration: none;
+		font-weight: bold;
+}
+	.container{
+		max-width: 1200px;
+		margin: 30px;
+		padding: 20px;
+}
+.anuncio{
+	background-color: #fff;
+	padding: 5px;
+	border-radius: 5px
+	text-align: center;
+}
+/*seçãode produtos*/
+.products {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 20px
+}
+.products-card {
+	background-color: #fff;
+	padding: 20px;
+	border-radius: 10px;
+	text-align: center;
+}
+.price{
+	display: block;
+	margin: 10px 0;
+	font-size: 18px;
+	color: #27ae60;
+}
+.meu-botao{
+	background-color: blue;
+	color: white;
+	padding: 10px 20px;
+	border: none;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+}
+.meu-botao:hover {
+	background-color: darkblue;
+	color: white;
+}
+button{
+	padding: 10px 15px;
+	border: none;
+	background-color: blue;
+	color: white;
+	cursor: pointer;
+}
+button{
+	background-color: darkblue;
+}
+
+/* ================= */
+/* CARRINHO */
+/* ================= */
+
+.cart {
+	margin-top: 40px;
+	background-color: #ffe6f0;
+	padding: 25px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	text-align: center;
+}
+
+.cart h2{
+	margin-bottom: 15px;
+	color: #d63384;
+}
+
+.cart ul{
+	list-style: none;
+	margin: 20px 0;
+	padding: 0;
+}
+
+.cart li{
+	padding: 8px;
+	border-bottom: 1px solid #ddd;
+}
+
+.cart p{
+	font-size: 18px;
+	margin-top: 15px;
+}
+
+.rodape{
+	background-color: #222
+	color: #fff;
+	text-align: center;
+	padding: 15px;
+	margin-top: 30px;
+}
+.rty{
+	list-style: none;
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	margin-top: 18px;
+
+}
+	/**Responsividade**/
+	/**Tablet**/
+	@media(max-width: 900px){
+		.products{
+			grid-template-columns: 1fr;
+		}
+	}
+
+/**celulares**/
+@media(max-width: 600px){
+	.products{
+		grid-template-columns: 1fr;
+	}
+	.menu{
+		flex-direction: column;
+		gap: 10px;
+	}
+}
